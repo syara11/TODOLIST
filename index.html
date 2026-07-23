@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tasks — To-Do</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+    <header class="app-header">
+      <div class="eyebrow">Task List</div>
+      <h1>Tasks</h1>
+      <p class="subtitle">Write it down, get it done.</p>
+    </header>
+
+    <form id="task-form" class="task-form" autocomplete="off">
+      <input
+        type="text"
+        id="task-input"
+        placeholder="Write a new task…"
+        maxlength="120"
+        required
+      >
+      <button type="submit" class="btn-add" aria-label="Add task">
+        <span>+</span>
+      </button>
+    </form>
+
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Task filters">
+        <button class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+        <button class="filter-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+        <button class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+      </div>
+      <button id="clear-completed" class="clear-btn">Clear completed</button>
+    </div>
+
+    <ul id="task-list" class="task-list"></ul>
+
+    <p id="empty-state" class="empty-state">No tasks yet. Add one above.</p>
+
+    <footer class="app-footer">
+      <span id="task-count">0 tasks</span>
+    </footer>
+  </div>
+
+  <template id="task-item-template">
+    <li class="task-item" data-id="">
+      <label class="task-check">
+        <input type="checkbox" class="task-checkbox">
+        <span class="checkmark"></span>
+      </label>
+      <span class="task-text"></span>
+      <input type="text" class="task-edit-input" style="display:none;">
+      <div class="task-actions">
+        <button class="icon-btn edit-btn" title="Edit" aria-label="Edit task">✎</button>
+        <button class="icon-btn save-btn" title="Save" aria-label="Save" style="display:none;">✓</button>
+        <button class="icon-btn delete-btn" title="Delete" aria-label="Delete task">✕</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
